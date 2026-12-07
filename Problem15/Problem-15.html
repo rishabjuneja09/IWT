@@ -1,0 +1,928 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<meta name="description" content="Daily News Hub - Latest national, international, technology, sports and education news."> 
+<title>Daily News Hub | Latest News</title> 
+<style> 
+* { 
+margin: 0; 
+padding: 0; 
+box-sizing: border-box; 
+} 
+html { 
+scroll-behavior: smooth; 
+font-size: 16px; 
+} 
+body { 
+font-family: Arial, Helvetica, sans-serif; 
+background: #f1f4f9; 
+color: #253247; 
+line-height: 1.55; 
+} 
+a { 
+text-decoration: none; 
+color: inherit; 
+} 
+img { 
+width: 100%; 
+display: block; 
+object-fit: cover; 
+} 
+.topbar { 
+background: #101f36; 
+color: white; 
+padding: 8px 5%; 
+display: flex; 
+justify-content: space-between; 1 
+
+flex-wrap: wrap; 
+gap: 8px; 
+font-size: 0.78rem; 
+} 
+header { 
+background: white; 
+padding: 18px 5%; 
+display: flex; 
+align-items: center; 
+justify-content: space-between; 
+flex-wrap: wrap; 
+gap: 12px; 
+} 
+.logo { 
+font-size: clamp(1.6rem, 3vw, 2.5rem); 
+font-weight: 900; 
+color: #142c50; 
+letter-spacing: -1px; 
+} 
+.logo span { 
+color: #ed4545; 
+} 
+.tagline { 
+color: #68758a; 
+font-size: 0.85rem; 
+} 
+.header-label { 
+background: #fff0ed; 
+color: #d63d35; 
+padding: 9px 15px; 
+border-radius: 25px; 
+font-size: 0.8rem; 
+font-weight: bold; 
+} 
+nav { 
+background: #17365f; 
+display: flex; 
+justify-content: center; 
+flex-wrap: wrap; 
+padding: 8px 3%; 
+gap: 4px; 
+position: sticky; 
+top: 0; 
+z-index: 10; 2 
+
+} 
+nav a { 
+color: white; 
+padding: 9px 14px; 
+font-size: 0.85rem; 
+font-weight: bold; 
+border-radius: 5px; 
+transition: 0.3s; 
+} 
+nav a:hover { 
+background: #ed4545; 
+} 
+.breaking { 
+width: 90%; 
+max-width: 1300px; 
+margin: 18px auto; 
+background: white; 
+display: flex; 
+align-items: center; 
+gap: 13px; 
+padding: 11px 15px; 
+border-radius: 8px; 
+box-shadow: 0 3px 12px #172b4610; 
+} 
+.breaking strong { 
+background: #e94343; 
+color: white; 
+padding: 7px 12px; 
+border-radius: 4px; 
+font-size: 0.75rem; 
+white-space: nowrap; 
+} 
+.breaking p { 
+font-size: 0.85rem; 
+font-weight: bold; 
+} 
+.container { 
+width: 90%; 
+max-width: 1300px; 
+margin: auto; 
+} 
+.section-heading { 
+display: flex; 
+justify-content: space-between; 3 
+
+align-items: center; 
+gap: 10px; 
+margin: 25px 0 13px; 
+border-left: 5px solid #ed4545; 
+padding-left: 12px; 
+} 
+.section-heading h2 { 
+color: #17365f; 
+font-size: clamp(1.2rem, 2vw, 1.55rem); 
+} 
+.section-heading span { 
+color: #e04444; 
+font-size: 0.75rem; 
+font-weight: bold; 
+} 
+.hero { 
+display: grid; 
+grid-template-columns: 1.8fr 1fr; 
+gap: 16px; 
+margin-bottom: 25px; 
+} 
+.hero-main { 
+min-height: 350px; 
+position: relative; 
+border-radius: 12px; 
+overflow: hidden; 
+background: 
+linear-gradient(0deg, #08182be8, #08182b00 75%), 
+url("https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200") 
+center/cover; 
+display: flex; 
+align-items: flex-end; 
+} 
+.hero-text { 
+color: white; 
+padding: 25px; 
+} 
+.tag { 
+display: inline-block; 
+background: #ed4545; 
+color: white; 
+padding: 5px 10px; 
+border-radius: 4px; 
+font-size: 0.7rem; 4 
+
+font-weight: bold; 
+margin-bottom: 9px; 
+} 
+.hero-text h1 { 
+font-size: clamp(1.5rem, 3vw, 2.3rem); 
+line-height: 1.2; 
+margin-bottom: 10px; 
+} 
+.hero-text p { 
+font-size: 0.9rem; 
+color: #e8edf4; 
+} 
+.hero-side { 
+display: flex; 
+flex-direction: column; 
+gap: 14px; 
+} 
+.side-story { 
+flex: 1; 
+min-height: 165px; 
+border-radius: 10px; 
+overflow: hidden; 
+position: relative; 
+background-size: cover; 
+background-position: center; 
+} 
+.side-story:first-child { 
+background-image: 
+linear-gradient(0deg, #10233be8, transparent), 
+url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700"); 
+} 
+.side-story:last-child { 
+background-image: 
+linear-gradient(0deg, #10233be8, transparent), 
+url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700"); 
+} 
+.side-story div { 
+position: absolute; 
+bottom: 0; 
+color: white; 
+padding: 15px; 
+} 
+.side-story h3 { 
+font-size: 1rem; 5 
+
+} 
+.news-grid { 
+display: grid; 
+grid-template-columns: repeat(3, minmax(0, 1fr)); 
+gap: 16px; 
+margin-bottom: 25px; 
+} 
+.news-card { 
+background: white; 
+border-radius: 10px; 
+overflow: hidden; 
+box-shadow: 0 3px 12px #172b4610; 
+transition: 0.3s; 
+display: flex; 
+flex-direction: column; 
+} 
+.news-card:hover { 
+transform: translateY(-5px); 
+box-shadow: 0 9px 22px #172b4620; 
+} 
+.news-card img { 
+height: 155px; 
+} 
+.news-content { 
+padding: 14px; 
+display: flex; 
+flex-direction: column; 
+flex: 1; 
+} 
+.news-content .tag { 
+align-self: flex-start; 
+font-size: 0.65rem; 
+} 
+.news-content h3 { 
+color: #17365f; 
+font-size: 1.03rem; 
+line-height: 1.35; 
+margin-bottom: 7px; 
+} 
+.news-content p { 
+color: #69768a; 
+font-size: 0.84rem; 
+margin-bottom: 10px; 
+} 6 
+
+.meta { 
+color: #929cac; 
+font-size: 0.72rem; 
+margin-top: auto; 
+} 
+.national { 
+background: #eaf2ff; 
+padding: 1px 15px 15px; 
+border-radius: 12px; 
+} 
+.international { 
+background: #fff1eb; 
+padding: 1px 15px 15px; 
+border-radius: 12px; 
+} 
+.technology { 
+background: #e8f6f3; 
+padding: 1px 15px 15px; 
+border-radius: 12px; 
+} 
+.sports { 
+background: #f1edff; 
+padding: 1px 15px 15px; 
+border-radius: 12px; 
+} 
+.education { 
+background: #fff7e6; 
+padding: 1px 15px 15px; 
+border-radius: 12px; 
+} 
+.lower-layout { 
+display: grid; 
+grid-template-columns: 2fr 1fr; 
+gap: 18px; 
+margin: 25px 0; 
+} 
+.opinion { 
+background: white; 
+padding: 18px; 
+border-radius: 10px; 
+} 
+.opinion-item { 
+padding: 12px 0; 
+border-bottom: 1px solid #e8edf3; 7 
+
+} 
+.opinion-item:last-child { 
+border: none; 
+} 
+.opinion-item h3 { 
+color: #17365f; 
+font-size: 1rem; 
+} 
+.opinion-item p { 
+color: #69768a; 
+font-size: 0.84rem; 
+} 
+.sidebar { 
+background: #17365f; 
+color: white; 
+padding: 18px; 
+border-radius: 10px; 
+} 
+.sidebar h2 { 
+font-size: 1.2rem; 
+margin-bottom: 12px; 
+} 
+.trending { 
+padding: 11px 0; 
+border-bottom: 1px solid #ffffff35; 
+font-size: 0.86rem; 
+} 
+.trending:last-child { 
+border: none; 
+} 
+.newsletter { 
+background: linear-gradient(120deg, #17365f, #28649a); 
+color: white; 
+text-align: center; 
+padding: 28px 15px; 
+border-radius: 12px; 
+margin: 25px 0; 
+} 
+.newsletter h2 { 
+font-size: clamp(1.3rem, 3vw, 1.8rem); 
+margin-bottom: 6px; 
+} 
+.newsletter p { 
+font-size: 0.88rem; 8 
+
+margin-bottom: 14px; 
+} 
+.newsletter form { 
+display: flex; 
+justify-content: center; 
+flex-wrap: wrap; 
+gap: 8px; 
+} 
+.newsletter input { 
+width: min(100%, 330px); 
+padding: 11px; 
+border: none; 
+border-radius: 5px; 
+} 
+.newsletter button { 
+padding: 11px 18px; 
+background: #ed4545; 
+color: white; 
+border: none; 
+border-radius: 5px; 
+font-weight: bold; 
+cursor: pointer; 
+} 
+.newsletter button:hover { 
+background: #c72e2e; 
+} 
+.info-grid { 
+display: grid; 
+grid-template-columns: 1.3fr 1fr; 
+gap: 16px; 
+margin: 25px 0; 
+} 
+.about, .contact { 
+background: white; 
+padding: 18px; 
+border-radius: 10px; 
+} 
+.about h2, .contact h2 { 
+color: #17365f; 
+margin-bottom: 10px; 
+font-size: 1.2rem; 
+} 
+.about p, .contact p { 
+color: #69768a; 9 
+
+font-size: 0.85rem; 
+margin-bottom: 8px; 
+} 
+.contact { 
+background: #e8f0fb; 
+} 
+.contact strong { 
+color: #17365f; 
+} 
+footer { 
+background: #101f36; 
+color: white; 
+text-align: center; 
+padding: 25px 5%; 
+margin-top: 30px; 
+} 
+footer h2 { 
+font-size: 1.6rem; 
+margin-bottom: 5px; 
+} 
+footer h2 span { 
+color: #ff6464; 
+} 
+.footer-links { 
+display: flex; 
+flex-wrap: wrap; 
+justify-content: center; 
+gap: 18px; 
+margin: 15px 0; 
+} 
+.footer-links a { 
+color: #dce6f2; 
+font-size: 0.82rem; 
+} 
+.footer-links a:hover { 
+color: #ff7777; 
+} 
+footer p { 
+font-size: 0.78rem; 
+color: #b9c6d7; 
+margin-top: 5px; 
+} 
+@media (max-width: 900px) { 
+.hero { 10 
+
+grid-template-columns: 1fr; 
+} 
+.hero-main { 
+min-height: 310px; 
+} 
+.hero-side { 
+display: grid; 
+grid-template-columns: repeat(2, 1fr); 
+} 
+.news-grid { 
+grid-template-columns: repeat(2, minmax(0, 1fr)); 
+} 
+} 
+@media (max-width: 600px) { 
+html { 
+font-size: 14px; 
+} 
+.topbar { 
+justify-content: center; 
+text-align: center; 
+} 
+header { 
+flex-direction: column; 
+text-align: center; 
+} 
+nav { 
+position: static; 
+flex-direction: column; 
+padding: 7px 5%; 
+} 
+nav a { 
+text-align: center; 
+} 
+.breaking { 
+flex-direction: column; 
+align-items: flex-start; 
+} 
+.container { 
+width: 92%; 
+} 
+.hero-main { 
+min-height: 270px; 
+} 
+.hero-side { 11 
+
+grid-template-columns: 1fr; 
+} 
+.side-story { 
+min-height: 145px; 
+} 
+.news-grid { 
+grid-template-columns: 1fr; 
+} 
+.news-card img { 
+height: 190px; 
+} 
+.lower-layout, 
+.info-grid { 
+grid-template-columns: 1fr; 
+} 
+.newsletter form { 
+flex-direction: column; 
+} 
+.newsletter input, 
+.newsletter button { 
+width: 100%; 
+} 
+} 
+@page { 
+size: A4; 
+margin: 10mm; 
+} 
+@media print { 
+body { 
+background: white; 
+font-size: 9pt; 
+line-height: 1.35; 
+} 
+nav { 
+position: static; 
+display: flex; 
+} 
+.container { 
+width: 100%; 
+} 
+.topbar { 
+padding: 5px; 
+} 
+header { 12 
+
+padding: 8px; 
+} 
+.breaking { 
+margin: 8px auto; 
+padding: 6px; 
+} 
+.section-heading { 
+margin: 12px 0 7px; 
+} 
+.hero-main { 
+min-height: 190px; 
+} 
+.news-grid { 
+gap: 8px; 
+margin-bottom: 12px; 
+} 
+.news-card img { 
+height: 85px; 
+} 
+.news-content { 
+padding: 8px; 
+} 
+.news-content p, 
+.opinion-item p, 
+.about p, 
+.contact p { 
+font-size: 8pt; 
+} 
+.national, 
+.international, 
+.technology, 
+.sports, 
+.education { 
+padding: 1px 8px 8px; 
+} 
+.newsletter { 
+padding: 12px; 
+margin: 12px 0; 
+} 
+.newsletter form { 
+display: none; 
+} 
+.lower-layout, 
+.info-grid { 13 
+
+margin: 12px 0; 
+} 
+.news-card, 
+.opinion, 
+.sidebar, 
+.about, 
+.contact { 
+break-inside: avoid; 
+} 
+footer { 
+margin-top: 12px; 
+padding: 12px; 
+print-color-adjust: exact; 
+} 
+.hero-main, 
+.side-story, 
+.sidebar, 
+.newsletter, 
+footer { 
+print-color-adjust: exact; 
+} 
+a { 
+color: inherit; 
+} 
+} 
+</style> 
+</head> 
+<body> 
+<div class="topbar"> 
+<span>Welcome to Daily News Hub</span> 
+<span>Information | Awareness | Latest Updates</span> 
+</div> 
+<header> 
+<div> 
+<div class="logo">DAILY <span>NEWS</span> HUB</div> 
+<p class="tagline">Your World. Your News. Your Information.</p> 
+</div> 
+<div class="header-label"> YOUR DAILY NEWS DESTINATION</div> 
+</header> 
+<br> 
+<nav> 
+<a href="#home">Home</a> 
+<a href="#national">National</a> 14 
+
+<a href="#international">World</a> 
+<a href="#technology">Technology</a> 
+<a href="#sports">Sports</a> 
+<a href="#education">Education</a> 
+<a href="#opinion">Opinion</a> 
+<a href="#contact">Contact</a> 
+</nav> 
+<div class="breaking"> 
+<strong>BREAKING NEWS</strong> 
+<p>Stay informed with important developments in technology, education, business and world affairs.</p> 
+</div> 
+<br> 
+<main class="container" id="home"> 
+<div class="section-heading"> 
+<h2>Top Stories Today</h2> 
+<span>FEATURED NEWS</span> 
+</div> 
+<section class="hero"> 
+<article class="hero-main"> 
+<div class="hero-text"> 
+<span class="tag">SPECIAL REPORT</span> 
+<h1>The Changing World of Technology and Digital Innovation</h1> 
+<p>Discover how new ideas, digital platforms and modern technology are influencing education, communication and everyday life.</p> 
+</div> 
+</article> 
+<div class="hero-side"> 
+<article class="side-story"> 
+<div> 
+<span class="tag">WORLD</span> 
+<h3>Global Connections and International Development</h3> 
+</div> 
+</article> 
+<article class="side-story"> 
+<div> 
+<span class="tag">EDUCATION</span> 
+<h3>Modern Learning and Opportunities for Students</h3> 
+</div> 
+</article> 
+</div> 
+</section> 
+<br> 
+<section class="national" id="national"> 15 
+
+<div class="section-heading"> 
+<h2>IN National News</h2> 
+<span>INDIA</span> 
+</div> 
+<div class="news-grid"> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=600" alt="Modern city buildings"> 
+<div class="news-content"> 
+<span class="tag">DEVELOPMENT</span> 
+<h3>Smart Cities and Modern Infrastructure</h3> 
+<p>Urban planning, transportation and digital public services are important areas of modern city development.</p> 
+<span class="meta">National Development · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600" alt="Green natural landscape"> 
+<div class="news-content"> 
+<span class="tag">ENVIRONMENT</span> 
+<h3>Building a Cleaner and Greener Future</h3> 
+<p>Environmental awareness encourages responsible consumption, recycling and protection of natural resources.</p> 
+<span class="meta">Environment · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600" alt="Public transport bus"> 
+<div class="news-content"> 
+<span class="tag">TRANSPORT</span> 
+<h3>Public Transport and Better Connectivity</h3> 
+<p>Reliable transport systems can improve access to workplaces, educational institutions and public facilities.</p> 
+<span class="meta">Infrastructure · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600" alt="Modern office buildings"> 
+<div class="news-content"> 
+<span class="tag">BUSINESS</span> 
+<h3>Small Businesses and Entrepreneurship Opportunities</h3> 16 
+
+<p>Entrepreneurship encourages innovation, creates employment opportunities and supports local economic development.</p> 
+<span class="meta">Business · Sample Article</span> 
+</div> 
+</article> 
+</div> 
+</section> 
+<section class="international" id="international"> 
+<div class="section-heading"> 
+<h2> International News</h2> 
+<span>AROUND THE WORLD</span> 
+</div> 
+<div class="news-grid"> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600" alt="International government building"> 
+<div class="news-content"> 
+<span class="tag">GLOBAL AFFAIRS</span> 
+<h3>International Cooperation and Peace</h3> 
+<p>Countries work together through dialogue, research and partnerships to address shared challenges.</p> 
+<span class="meta">World Affairs · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600" alt="Business charts on computer"> 
+<div class="news-content"> 
+<span class="tag">ECONOMY</span> 
+<h3>Global Trade and Economic Connections</h3> 
+<p>International trade connects businesses, markets and consumers across different regions.</p> 
+<span class="meta">Global Economy · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600" alt="Scientific research laboratory"> 
+<div class="news-content"> 
+<span class="tag">SCIENCE</span> 
+<h3>Research and Scientific Discovery</h3> 
+<p>Scientific collaboration supports innovation and helps researchers explore new possibilities.</p> 17 
+
+<span class="meta">Science · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=600" alt="International city skyline"> 
+<div class="news-content"> 
+<span class="tag">CITIES</span><h3>Smart Infrastructure in Growing Global Cities</h3><p>Urban development projects explore efficient transport, public spaces and improved access to essential services.</p> 
+<span class="meta">International · Sample Article</span> 
+</div> 
+</article> 
+</div> 
+</section> 
+<section class="technology" id="technology"> 
+<div class="section-heading"> 
+<h2> Technology News</h2> 
+<span>FUTURE & INNOVATION</span> 
+</div> 
+<div class="news-grid"> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600" alt="Artificial intelligence technology illustration"> 
+<div class="news-content"> 
+<span class="tag">ARTIFICIAL INTELLIGENCE</span> 
+<h3>Artificial Intelligence in Everyday Life</h3> 
+<p>AI tools are being explored in education, communication, productivity and data analysis.</p> 
+<span class="meta">Technology · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600" alt="Cybersecurity digital interface"> 
+<div class="news-content"> 
+<span class="tag">CYBERSECURITY</span> 
+<h3>Why Digital Safety Matters</h3> 
+<p>Strong passwords, privacy awareness and safe online habits help protect digital information.</p> 
+<span class="meta">Digital Safety · Sample Article</span> 
+</div> 
+</article> 18 
+
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600" alt="People collaborating with technology"> 
+<div class="news-content"> 
+<span class="tag">INNOVATION</span> 
+<h3>Technology and the Future of Work</h3> 
+<p>Digital tools support collaboration, creativity and new approaches to professional tasks.</p> 
+<span class="meta">Innovation · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600" alt="Computer circuit board"> 
+<div class="news-content"> 
+<span class="tag">HARDWARE</span> 
+<h3>Computer Hardware and Next-Generation Devices</h3> 
+<p>Advances in processors, memory and electronic components continue to influence modern computing devices.</p> 
+<span class="meta">Technology · Sample Article</span> 
+</div> 
+</article> 
+</div> 
+</section> 
+<section class="sports" id="sports"> 
+<div class="section-heading"> 
+<h2> Sports News</h2> 
+<span>SPORTS & FITNESS</span> 
+</div> 
+<div class="news-grid"> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600" alt="Cricket stadium"> 
+<div class="news-content"> 
+<span class="tag">CRICKET</span> 
+<h3>Cricket and the Spirit of Teamwork</h3> 
+<p>The game develops coordination, planning, discipline and teamwork among players.</p> 
+<span class="meta">Sports · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 19 
+
+<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600" alt="Football stadium"> 
+<div class="news-content"> 
+<span class="tag">FOOTBALL</span> 
+<h3>Football and International Sporting Culture</h3><p>Football brings communities together and encourages participation and sportsmanship.</p> 
+<span class="meta">Sports · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=600" alt="Badminton racket and shuttlecock"> 
+<div class="news-content"> 
+<span class="tag">BADMINTON</span> 
+<h3>Practice, Focus and Sporting Discipline</h3> 
+<p>Individual sports encourage concentration, coordination and consistent practice.</p> 
+<span class="meta">Sports · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600" alt="Athletes running on a track"> 
+<div class="news-content"> 
+<span class="tag">ATHLETICS</span> 
+<h3>Athletics Encourages Discipline and Determination</h3> 
+<p>Running and track events promote fitness, focus and the importance of consistent practice.</p> 
+<span class="meta">Athletics · Sample Article</span> 
+</div> 
+</article> 
+</div> 
+</section> 
+<section class="education" id="education"> 
+<div class="section-heading"> 
+<h2> Education News</h2> 
+<span>LEARNING & STUDENTS</span> 
+</div> 
+<div class="news-grid"> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600" alt="Students studying together"> 
+<div class="news-content"> 20 
+
+<span class="tag">STUDENT LIFE</span> 
+<h3>Learning Through Projects and Practical Work</h3> 
+<p>Projects and classroom activities help students connect theoretical concepts with practical experience.</p> 
+<span class="meta">Education · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="Online learning on laptop"> 
+<div class="news-content"> 
+<span class="tag">DIGITAL LEARNING</span> 
+<h3>Online Education and New Learning Tools</h3> 
+<p>Digital platforms provide access to learning material, recorded lessons and interactive resources.</p> 
+<span class="meta">Education · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600" alt="University campus"> 
+<div class="news-content"> 
+<span class="tag">CAMPUS</span> 
+<h3>Student Activities and Skill Development</h3><p>Clubs, competitions and group activities can develop creativity and communication skills.</p> 
+<span class="meta">Campus Life · Sample Article</span> 
+</div> 
+</article> 
+<article class="news-card"> 
+<img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600" alt="Student writing notes"> 
+<div class="news-content"> 
+<span class="tag">EXAM PREPARATION</span> 
+<h3>Effective Study Habits for Academic Success</h3> 
+<p>Organised notes, regular revision and proper time management can help students prepare for examinations.</p> 
+<span class="meta">Student Learning · Sample Article</span> 
+</div> 
+</article> 
+</div> 
+</section> 
+<section class="newsletter"> 
+<h2>Stay Updated With Daily News!</h2> 21 
+
+<p>Subscribe to receive selected news summaries, useful information and important updates.</p> 
+<form action="#" method="post"><input type="email" placeholder="Enter your email address" aria-label="Email address" required> 
+<button type="submit">Subscribe Now →</button> 
+</form> 
+</section> 
+<section class="info-grid"> 
+<article class="about" id="about"> 
+<h2>About Daily News Hub</h2> 
+<p>Daily News Hub is a demonstration digital news portal designed to organise information into clear and accessible categories.</p><p>It covers national, international, technology, sports and education topics in a clean and responsive layout.</p> 
+<p>Our webpage demonstrates HTML5 and CSS3 concepts, including viewport units, relative units, Flexbox, Grid, breakpoints and media queries.</p> 
+</article> 
+<article class="contact" id="contact"> 
+<h2>Contact Us</h2> 
+<p><strong> Email:</strong> info@dailynewshub.example</p> 
+<p><strong> Phone:</strong> +91 00000 00000</p> 
+<p><strong> Location:</strong> India</p> 
+<p><strong> Support:</strong> Monday to Friday</p> 
+</article> 
+</section> 
+</main> 
+<footer> 
+<h2>DAILY <span>NEWS</span> HUB</h2> 
+<p>Your World. Your News. Your Information.</p> 
+<div class="footer-links"> 
+<a href="#home">Home</a> 
+<a href="#national">National</a> 
+<a href="#international">World</a> 
+<a href="#technology">Technology</a> 
+<a href="#sports">Sports</a> 
+<a href="#education">Education</a> 
+<a href="#about">About</a> 
+<a href="#contact">Contact</a> 
+</div> 
+<p>© 2026 Daily News Hub. All Rights Reserved.</p> 
+<p>Designed using HTML5 and Responsive CSS3.</p> 
+</footer> 
+</body> 
+</html>
+
