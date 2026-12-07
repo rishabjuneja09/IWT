@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily News Portal</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 1%;
+            font-family: Arial;
+            background-color: #eeeeee;
+        }
+
+        header {
+            background-color: #142d4e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin: 5px;
+        }
+
+        header p {
+            margin: 8px;
+        }
+
+        nav {
+            background-color: #2874a6;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 3%;
+            font-size: 16px;
+        }
+
+        .breaking {
+            background-color: #f5b041;
+            padding: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .container {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .main {
+            width: 70%;
+            background-color: white;
+            padding: 15px;
+        }
+
+        .sidebar {
+            width: 30%;
+            background-color: #d6eaf8;
+            padding: 15px;
+        }
+
+        h2 {
+            color: #142d4e;
+            border-bottom: 2px solid #2874a6;
+            padding-bottom: 8px;
+        }
+
+        .news {
+            background-color: #f4f6f7;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-left: 5px solid #2874a6;
+        }
+
+        .news h3 {
+            color: #21618c;
+            margin-top: 5px;
+        }
+
+        .news p {
+            line-height: 1.5;
+        }
+
+        .sidebox {
+            background-color: white;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #b2c7d8;
+        }
+
+        footer {
+            background-color: #142d4e;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 12px;
+        }
+
+        /* TABLET VIEW */
+        @media screen and (max-width: 768px) {
+            header h1 {
+                font-size: 5vw;
+            }
+
+            .container {
+                flex-direction: column;
+            }
+
+            .main, .sidebar {
+                width: 100%;
+            }
+        }
+
+        /* MOBILE VIEW */
+        @media screen and (max-width: 480px) {
+            header h1 {
+                font-size: 7vw;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+                font-size: 14px;
+            }
+
+            body {
+                font-size: 14px;
+            }
+        }
+
+        /* PRINT VIEW */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm;
+            }
+
+            body {
+                padding: 0;
+                background: white;
+                font-size: 10pt;
+            }
+
+            header {
+                padding: 16px;
+            }
+
+            header h1 {
+                font-size: 25pt;
+            }
+
+            nav {
+                padding: 12px;
+            }
+
+            .breaking {
+                padding: 10px;
+            }
+
+            .container {
+                display: flex;
+                flex-direction: row;
+                gap: 10px;
+            }
+
+            .main {
+                width: 68%;
+            }
+
+            .sidebar {
+                width: 32%;
+            }
+
+            .news {
+                padding: 10px;
+                margin-bottom: 9px;
+            }
+
+            .news p {
+                line-height: 1.35;
+            }
+
+            .sidebox {
+                padding: 10px;
+                margin-bottom: 9px;
+            }
+
+            footer {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>THE DAILY NEWS</h1>
+        <p>Your Daily Source of Information</p>
+        <p>Education | Technology | Sports | World</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Latest News</a>
+        <a href="#">Education</a>
+        <a href="#">Technology</a>
+        <a href="#">Sports</a>
+    </nav>
+
+    <div class="breaking">
+        BREAKING NEWS: Stay connected with the latest national and campus updates!
+    </div>
+
+    <div class="container">
+
+        <div class="main">
+
+            <h2>Today's Top Headlines</h2>
+
+            <div class="news">
+                <h3>1. Digital Education Growing Rapidly</h3>
+                <p>Digital learning is becoming popular among students. Online classes, educational websites and digital libraries are helping students access information easily.</p>
+                <p><b>Category:</b> Education | <b>News:</b> Latest Update</p>
+            </div>
+
+            <div class="news">
+                <h3>2. Artificial Intelligence in Daily Life</h3>
+                <p>Artificial Intelligence is changing the way people work and communicate. AI tools are being used in education, healthcare, business and technology.</p>
+                <p><b>Category:</b> Technology | <b>News:</b> Technology Update</p>
+            </div>
+
+            <div class="news">
+                <h3>3. Colleges Organizing Annual Events</h3>
+                <p>Educational institutions are organizing cultural programs, technical competitions and sports activities to encourage student participation and teamwork.</p>
+                <p><b>Category:</b> Campus | <b>News:</b> College Update</p>
+            </div>
+
+            <div class="news">
+                <h3>4. Importance of Environmental Protection</h3>
+                <p>People are encouraged to plant trees, save water and reduce plastic usage. Environmental awareness plays an important role in protecting our planet.</p>
+                <p><b>Category:</b> Environment | <b>News:</b> Awareness</p>
+            </div>
+
+            <div class="news">
+                <h3>5. Sports and Fitness Activities</h3>
+                <p>Sports activities help students develop discipline, confidence and teamwork. Schools and colleges continue to promote participation in different games.</p>
+                <p><b>Category:</b> Sports | <b>News:</b> Sports Update</p>
+            </div>
+
+            <div class="news">
+                <h3>6. New Opportunities for Young Students</h3>
+                <p>Students can improve their skills through online courses, internships and practical projects. Learning new skills can help them prepare for future careers.</p>
+                <p><b>Category:</b> Career | <b>News:</b> Student Update</p>
+            </div>
+
+        </div>
+
+        <div class="sidebar">
+
+            <h2>Quick Updates</h2>
+
+            <div class="sidebox">
+                <h3>College News</h3>
+                <p>• New semester classes started.</p>
+                <p>• Library facilities available.</p>
+                <p>• Annual function announced.</p>
+                <p>• Registration forms available.</p>
+            </div>
+
+            <div class="sidebox">
+                <h3>Important Notices</h3>
+                <p>• Check examination dates.</p>
+                <p>• Submit assignments on time.</p>
+                <p>• Attend regular classes.</p>
+                <p>• Check college announcements.</p>
+            </div>
+
+            <div class="sidebox">
+                <h3>Did You Know?</h3>
+                <p>The internet connects millions of computers around the world and allows people to share information instantly.</p>
+            </div>
+
+            <div class="sidebox">
+                <h3>Student Corner</h3>
+                <p>Read daily, learn new skills and stay updated with current events.</p>
+            </div>
+
+            <div class="sidebox">
+                <h3>Today's Quote</h3>
+                <p>"Knowledge is the key to success."</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <h3>THE DAILY NEWS</h3>
+        <p>Stay Updated | Stay Informed</p>
+        <p>Contact: dailynews@example.com</p>
+        <p>© 2026 The Daily News Portal</p>
+    </footer>
+
+</body>
+</html>
